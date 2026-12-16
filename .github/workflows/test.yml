@@ -8,8 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Prepare source archive
-        if: hashFiles('BoardHub-source.zip') != ''
-        run: unzip -o BoardHub-source.zip
+        if: hashFiles('HIPERFOQUITICOS-UNICO.zip') != ''
+        run: unzip -o HIPERFOQUITICOS-UNICO.zip
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
