@@ -1,0 +1,36 @@
+name: Conferir convidados e loja PostgreSQL
+on:
+  push:
+    branches: [dupla-teste-pg01]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: teste
+          POSTGRES_PASSWORD: local-only
+          POSTGRES_DB: hipertest
+        ports:
+          - 5432/tcp
+        options: --health-cmd "pg_isready -U teste -d hipertest" --health-interval 3s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Conferir compras em banco temporário
+        env:
+          DATABASE_URL: postgresql://teste:local-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/hipertest
+        run: |
+          unzip -nq HIPERFOQUITICOS-UNICO.zip
+          npm ci --include=dev --no-audit
+          npm run db:deploy
+          node loja.mjs
+          HIPER_TEST_DATABASE_URL="$DATABASE_URL" node --test test/social-rewards-db.test.js
