@@ -1,0 +1,30 @@
+name: Preparar Ludo Veludo
+on:
+  push:
+    branches: [preparar-ludo-ea367eb]
+permissions:
+  contents: write
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Verificar versão e montar pacote
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = ea367eb7c264e2b2db9ae0b821564ada914de9c8
+          z=HIPERFOQUITICOS-UNICO.zip
+          f=client3d/src/components/PremiumLudo.jsx
+          unzip -p "$z" "$f" | tr -d '\r' | sha256sum
+          unzip -p "$z" "$f" | tr -d '\r' | sha256sum | grep -q '^d7cc162bedeadb18731aca8697681449cbc77911ca16309df41bd28af2a5a61a '
+          zip -q "$z" "$f" client3d/src/components/velvet.css
+          unzip -tq "$z"
+          git add "$z"
+          git restore --source=HEAD^ --staged -- .github/workflows/ludo-veludo.yml client3d
+          tree=$(git write-tree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sha=$(git commit-tree "$tree" -p HEAD^ -m 'Ludo Veludo: mesa responsiva, peões em pé, dado e relógio de turno')
+          git push origin "$sha:refs/heads/ludo-veludo-ea367eb"

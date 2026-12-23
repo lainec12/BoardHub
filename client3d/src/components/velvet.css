@@ -1,0 +1,84 @@
+/* Mesa de veludo. Todas as alterações ficam restritas ao Ludo. */
+:root body .premium-ludo-room section.p-ludo-screen.velvet.velvet{
+ --gold:#efc880;--cream:#fff1ce;--band:clamp(66px,11.6dvh,108px);
+ --velvet:radial-gradient(ellipse at 45% 32%,#ab468132,transparent 55%),repeating-linear-gradient(123deg,#ffffff03 0 1px,transparent 2px 4px),linear-gradient(125deg,#170c2a,#391334 40%,#1b0b28 73%,#280d29);
+ width:100%;max-width:980px;margin:auto;display:block;background:var(--velvet);color:var(--cream);border-radius:18px;box-shadow:inset 0 0 60px #090318a8;
+}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-board-area{height:auto!important;min-height:0;container-type:normal;display:block;padding:0 5px;background:none!important;border:none}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-ludo-stage{
+ --side:min(100%,max(255px,calc(100dvh - var(--band)*2 - 212px)),710px);
+ width:var(--side)!important;max-width:100%;height:auto!important;position:relative;margin:auto;background:none!important;border:none!important;box-shadow:none;padding:var(--band) 0;box-sizing:border-box
+}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-ludo-board{position:relative;inset:auto;transform:none;width:100%!important;aspect-ratio:1;height:auto!important;max-height:none;padding:0;overflow:visible;border-radius:5%;background:repeating-linear-gradient(3deg,#42170266 0 1px,transparent 1px 3px),linear-gradient(130deg,#542513,#b37541 22%,#51220b 46%,#ad6334 80%,#361109);box-shadow:inset 0 0 0 1px #ffdc91,inset 0 0 0 4px #2e100b88,inset 0 0 0 5px #ffc36877,0 5px 0 #3b160a,0 9px 16px #090310a6}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-flat-board{inset:3%;border:1px solid #efc880;border-radius:3%;background:#522604;box-shadow:0 0 0 2px #4b1d0c,0 0 0 3px #edb774;container-type:inline-size}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .red{--lacquer:#df1728}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .green{--lacquer:#009555}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .yellow{--lacquer:#ffb60c}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .blue{--lacquer:#1469ce}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-base{background:radial-gradient(ellipse at 36% 28%,var(--lacquer),color-mix(in srgb,var(--lacquer),black 50%));border-radius:8%;box-shadow:inset 0 0 0 1px #ffda96,inset 0 0 10px #0006}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-base:after{inset:5%;background:repeating-linear-gradient(38deg,#fff1 0 1px,transparent 1px 3px);box-shadow:inset 0 0 0 1px #ffdf9caa,inset 0 2px 6px #0005}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-flat-cell{background:linear-gradient(135deg,#fff6,#0001),var(--lacquer,#fff0d0);border:0.35px solid #855324;border-radius:11%;box-shadow:inset 1px 1px 1px #fff7,inset -1px -1px 1px #7f46162e}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-start-shadow{color:#995310;opacity:1;font-size:4.6cqw;text-shadow:0 1px #ffdc8b}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .p-flat-slot{background:#fff2ce!important;border:1px solid #eab664!important;box-shadow:inset 0 2px 4px #49100999;width:10%;height:10%}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-slot:after,.velvet .p-flat-token:after,.velvet .p-seat-name:before{display:none}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board :is(.p-flat-drop,.p-flat-bonus,.p-start-shadow){rotate:var(--upright);transform-origin:0 0}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .p-start-shadow{transform-origin:center}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-flat-board button.p-flat-token{
+ display:block!important;border:none!important;padding:0!important;min-width:0;min-height:0;width:6.3%;height:6.3%;border-radius:50%;background:none!important;box-shadow:none;overflow:visible;opacity:1!important;filter:drop-shadow(0 1px 1px #240906a0);font-size:1.7cqw
+}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-flat-board button.nest{width:10%;height:10%;font-size:2.6cqw}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token span,.velvet .p-flat-token i{position:absolute;inset:0;rotate:var(--upright);display:block}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token span{background:radial-gradient(ellipse 51% 33% at 50% 65%,var(--lacquer) 50%,#290907 83%,#ffc673 89%,transparent 98%)}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token span:before,.velvet .p-flat-token span:after{content:'';position:absolute}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token span:before{inset:17% 8% 21%;clip-path:polygon(31% 0,69% 0,75% 49%,98% 95%,70% 100%,30% 100%,2% 95%,25% 49%);background:linear-gradient(90deg,#0009,#fff7 23%,transparent 39%,#000a 80%,#fff4),var(--lacquer);border-radius:35%}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token span:after{width:65%;height:65%;left:17.5%;top:-12%;border-radius:50%;background:radial-gradient(circle at 32% 22%,white 2%,#fff7 9%,transparent 21%),radial-gradient(circle at 37% 26%,#fff4,var(--lacquer) 39%,#000a 82%),var(--lacquer);box-shadow:inset 0 1px 1px #fffc,0 1px 2px #0006}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token i{color:white;font-weight:bold;font-style:normal;padding-top:45%;line-height:1;text-shadow:0 1px 2px #000}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token.available{outline:2px solid #fff6aa;outline-offset:1px;filter:drop-shadow(0 0 4px white)!important}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-token.shield-active{box-shadow:0 0 0 2px cyan,0 0 9px cyan!important}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-ludo-stage .p-seat{position:absolute;display:flex;flex-direction:column;gap:0;justify-content:center;align-items:center;transform:none;min-height:0;width:26%;height:var(--band);background:transparent!important;border:0!important;box-shadow:none!important;padding:0;margin:0;overflow:visible}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-seat:is(.red,.green){top:0!important;bottom:auto}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-seat:is(.blue,.yellow){bottom:0!important;top:auto}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-seat:is(.red,.blue){left:0!important;right:auto}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-seat:is(.green,.yellow){right:0!important;left:auto}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-seat .p-seat-photo{width:calc(var(--band)*.59);height:calc(var(--band)*.59);border:2px solid var(--seat);border-radius:50%;box-shadow:0 0 9px var(--seat);background:#221331}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-seat-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-seat.is-active .p-seat-photo:before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#ffe399 var(--time),#fff2 0);mask:radial-gradient(closest-side,transparent 87%,black 89%);pointer-events:none}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-seat .p-seat-name{flex:none;position:relative;max-width:100%;font:700 clamp(12px,1.9dvh,17px) Georgia;color:#fff2d4!important;text-align:center;background:#221029!important;border:1px solid var(--seat)!important;padding:0 6px;border-radius:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:-2px 0 0}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-turn-plates{position:absolute;inset:0 27% auto;transform:none;width:auto;display:flex;gap:2px;flex-direction:column;height:var(--band);align-items:center;justify-content:center;pointer-events:none}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-turn-plates strong{font:700 clamp(20px,3.8dvh,34px) Georgia;color:#ffe5b0}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-turn-plates span{padding:0 4px;font-size:clamp(10px,1.55dvh,14px);max-width:100%;color:#fff3de!important;border:none;background:transparent!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet button.v-dice{position:absolute;bottom:calc(var(--band)*.08);left:50%;transform:translateX(-50%);height:calc(var(--band)*.79);width:var(--band);border-radius:50%;padding:0;background:radial-gradient(ellipse,#b566ff,#521d81 60%,#bd87ed)!important;border:1px solid #ffc67a!important;box-shadow:0 3px #874120,0 0 16px #c469ff66;display:grid;place-items:center;opacity:1}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .v-dice span{width:calc(var(--band)*.59);aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);border-radius:22%;padding:8%;box-sizing:border-box;box-shadow:inset 1px 2px 3px #fffe,inset -3px -2px 4px #0002,0 4px #a67952,0 7px 8px #10011f;transform:translateY(-4px) rotate(-10deg)}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .v-dice i[data-pip=true]{background:var(--pip-color);border-radius:50%;margin:12%;box-shadow:inset 0 1px 2px #0009}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .v-dice.spin span{animation:velroll .4s linear infinite}
+@keyframes velroll{to{transform:rotate(350deg)}}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-ludo-footer{position:relative;background:none!important;border:none;padding:0 4px 5px;margin:0;display:block}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-timer-tools,.velvet .p-flow-message{display:flex;align-items:center;justify-content:center;font-size:12px;min-height:0;line-height:18px;gap:8px;margin:0;color:#ffe7c7!important}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-timer-tools button{font-size:11px;padding:1px 7px;min-height:21px}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-bottom-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:510px;margin:4px auto 0;border:1px solid #d3a46a;background:linear-gradient(#45245b,#1c0e32);border-radius:16px;position:relative}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-bottom-row :is(.p-social,.p-power-bar){display:contents!important}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-bottom-row .p-room-tools{display:none}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-bottom-row :is(.p-social,.p-power-bar)>button{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0;min-width:0;min-height:46px;background:transparent!important;border:0!important;color:#ffeacc!important;font-size:12px;gap:1px}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-social>button:first-child{order:5}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-power-disc{width:27px;height:27px}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-power small{font-size:11px}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-emoji-picker{position:absolute;right:0;bottom:100%;z-index:99}
+@media(prefers-reduced-motion:reduce){.velvet .v-dice.spin span{animation:none}}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet.velvet .p-ludo-board{max-width:none;box-sizing:border-box}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .p-flat-center{z-index:1}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .p-flat-cell{z-index:2}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .p-flat-token:disabled{cursor:default}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-flat-board .p-flat-token:focus-visible,.velvet .v-dice:focus-visible{outline:3px solid #fff}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-ludo-stage .p-seat-name{box-sizing:border-box}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-board-area .p-ludo-stage{max-height:none}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet button.v-dice:enabled{cursor:pointer}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet button.v-dice:disabled:not(.spin){filter:saturate(.72)}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet.velvet .p-ludo-board .p-flat-board{box-sizing:border-box;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr))}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-ludo-board{inset:auto!important;transform:none!important;position:relative!important;margin:0 auto;max-width:none!important;max-height:none!important}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-seat-photo img{object-fit:cover;border-radius:50%}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-flat-board .p-flat-drop{pointer-events:none}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-seat .p-seat-photo{display:grid;place-items:center}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-ludo-stage{overflow:visible}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-flat-token:disabled{opacity:1!important}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-ludo-footer .p-room-tools{display:none!important}
+:root body .premium-ludo-room .p-ludo-screen.velvet.velvet .p-flat-board .p-flat-token span{pointer-events:none}
