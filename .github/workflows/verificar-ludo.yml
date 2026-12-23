@@ -1,0 +1,52 @@
+name: Validar Ludo Fino
+on:
+  push:
+    branches: [teste-ludo-fino-01]
+permissions:
+  contents: write
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Atualizar apenas os recursos do Ludo
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 6a051c0ac25fb57075a7bc7b064b8a7bb34cb04c
+          z=HIPERFOQUITICOS-UNICO.zip
+          d=client3d/src/components
+          unzip -p "$z" "$d/PremiumLudo.jsx" | sha256sum | grep '^a77011f939fb3d2e55ea4df9116b34540e11254120073f09b2c857cfe8f52958 '
+          zip -q "$z" "$d/PremiumLudo.jsx" "$d/RollingDie.jsx" "$d/velvet.css" "$d"/mesa/*.webp
+          unzip -tq "$z"
+          unzip -oq "$z"
+      - name: Build e testes
+        run: |
+          npm ci --include=dev
+          npm run build
+          node --test test/ludo*.test.js
+      - name: Celular e computador
+        run: |
+          npm install --prefix /tmp/check --ignore-scripts playwright-core@1.55.0
+          export CHROME=$(which google-chrome)
+          PORT=3082 node server.js &
+          for i in {1..30}; do if curl -sf http://localhost:3082/health; then break; fi; sleep 1; done
+          node browser.cjs
+      - name: Preparar pacote validado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add HIPERFOQUITICOS-UNICO.zip
+          git restore --source=HEAD^ --staged -- .github/workflows/verificar-ludo.yml client3d browser.cjs
+          tree=$(git write-tree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sha=$(git commit-tree "$tree" -p HEAD^ -m 'Ludo: tabuleiro fino, dado animado sincronizado e movimento dos peões')
+          gh auth setup-git
+          git push origin "$sha:refs/heads/ludo-fino-validado-01"
