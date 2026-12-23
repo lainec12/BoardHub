@@ -1,0 +1,26 @@
+name: Verificar coleção
+on:
+  push:
+    branches: [reparo-colecao-01]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Diagnóstico da coleção
+        run: |
+          unzip -p HIPERFOQUITICOS-UNICO.zip scripts/prepare-collection913.mjs
+          echo
+          unzip -p HIPERFOQUITICOS-UNICO.zip package.json | head -20
+          unzip -Z1 HIPERFOQUITICOS-COLECAO-9.13.zip | sed -n '1,3p;$p'
+          unzip -p HIPERFOQUITICOS-UNICO.zip server/src/app.js | grep -E 'closing=|socket.on\(.disconnect|p.timer=setTimeout' | cut -c1-320
+          ls .github/workflows
