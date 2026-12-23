@@ -1,0 +1,34 @@
+name: Mesas em revisão
+on:
+  push:
+    branches: [mesas-previa-02]
+permissions:
+  contents: read
+jobs:
+  telas:
+    strategy:
+      fail-fast: false
+      matrix:
+        lote: [0,1,2,3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Montar cópia isolada
+        run: |
+          unzip -nq HIPERFOQUITICOS-UNICO.zip
+          printf '\nimport "./styles/mesas.css";\n' >> client3d/src/main.jsx
+          npm ci --include=dev --no-audit
+          npm run build
+      - name: Conferir mesas de treino
+        run: |
+          npm install --prefix /tmp/check --ignore-scripts playwright-core@1.55.0
+          export CHROME=$(which google-chrome)
+          PORT=3082 node server.js &
+          for i in {1..30}; do if curl -sf http://localhost:3082/health; then break; fi; sleep 1; done
+          node trial.cjs ${{ matrix.lote }}
