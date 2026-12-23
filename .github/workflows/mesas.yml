@@ -1,0 +1,74 @@
+name: Mesas em revisão
+on:
+  push:
+    branches: [mesas-celular-03]
+permissions:
+  contents: read
+jobs:
+  telas:
+    strategy:
+      fail-fast: false
+      matrix:
+        lote: [0,1,2,3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Montar cópia isolada
+        run: |
+          unzip -nq HIPERFOQUITICOS-UNICO.zip
+          printf '\nimport "./styles/mesas.css";\n' >> client3d/src/main.jsx
+          npm ci --include=dev --no-audit
+          npm run build > /tmp/build.log
+      - name: Conferir mesas de treino
+        run: |
+          npm install --prefix /tmp/check --ignore-scripts playwright-core@1.55.0 @ffmpeg-installer/linux-x64@4.1.0
+          export CHROME=$(which google-chrome)
+          PORT=3082 node server.js &
+          for i in {1..30}; do if curl -sf http://localhost:3082/health; then break; fi; sleep 1; done
+          node trial.cjs ${{ matrix.lote }}
+  pacote:
+    needs: telas
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Guardar versão testada em ramo separado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 5deaad520b45dbad39fff35fa30f465bacf371dc
+          z=HIPERFOQUITICOS-UNICO.zip
+          d=client3d/src
+          unzip -nq "$z" "$d/main.jsx"
+          printf '\nimport "./styles/mesas.css";\n' >> "$d/main.jsx"
+          cp "$z" /tmp/base.zip
+          zip -q "$z" "$d/main.jsx" "$d/styles/mesas.css"
+          python - <<'PY'
+          import zipfile
+          a,b=map(zipfile.ZipFile,['/tmp/base.zip','HIPERFOQUITICOS-UNICO.zip'])
+          main='client3d/src/main.jsx'
+          assert set(b.namelist())-set(a.namelist())=={'client3d/src/styles/mesas.css'}
+          for n in a.namelist():
+              assert b.read(n)==a.read(n)+(b'\nimport "./styles/mesas.css";\n' if n==main else b'')
+          print('PRESERVED',len(a.namelist()))
+          PY
+          export GIT_INDEX_FILE="$RUNNER_TEMP/mesa.index"
+          git read-tree HEAD^
+          git add "$z"
+          tree=$(git write-tree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sha=$(git commit-tree "$tree" -p HEAD^ -m 'Ajustar 14 mesas ao celular mantendo as regras e o Ludo')
+          gh auth setup-git
+          git push origin "$sha:refs/heads/mesas-validadas-03"
