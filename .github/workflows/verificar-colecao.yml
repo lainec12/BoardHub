@@ -1,0 +1,103 @@
+name: Verificar coleção
+on:
+  push:
+    branches: [reparo-colecao-02]
+permissions:
+  contents: write
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Preservar os arquivos e corrigir a preparação e o desligamento
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = bff2b12718fe7770dcd24fbdfd18bb5beb36390a
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import json,hashlib
+          path=Path('HIPERFOQUITICOS-UNICO.zip')
+          def once(data,old,new):
+              assert data.count(old)==1,old
+              return data.replace(old,new)
+          with ZipFile(path) as z:
+              files=z.infolist()
+              assert len(files)==len(set(z.namelist()))
+              pkg=z.read('package.json').decode()
+              assert 'pretest' not in json.loads(pkg)['scripts']
+              assert json.loads(pkg)['scripts']['prebuild']=='node scripts/prepare-collection913.mjs'
+              pkg=once(pkg,'"test": "node --test"', '"pretest": "node scripts/prepare-collection913.mjs",\n    "test": "node --test"')
+              app=z.read('server/src/app.js').decode()
+              app=once(app,"socket.on('disconnect',()=>{","socket.on('disconnect',()=>{\n      // io.close() also disconnects sockets after the grace timers were cleared.\n      if(closing)return;")
+              app=once(app,"if(!p.socket) detach(r,p,'tempo de reconexão esgotado')","if(!closing&&!p.socket) detach(r,p,'tempo de reconexão esgotado')")
+              app=once(app,"if(!p.socket)detach(r,p,'prazo de recuperação expirado')","if(!closing&&!p.socket)detach(r,p,'prazo de recuperação expirado')")
+              script=once(z.read('scripts/prepare-collection913.mjs').decode(),"['-oq',archive","['-nq',archive")
+              updates={'package.json':pkg,'server/src/app.js':app,'scripts/prepare-collection913.mjs':script}
+              with ZipFile('validado.zip','w') as out:
+                  for i in files:
+                      data=z.read(i)
+                      out.writestr(i,updates.get(i.filename,data))
+          with ZipFile(path) as z,ZipFile('validado.zip') as out:
+              assert z.namelist()==out.namelist()
+              assert {n for n in z.namelist() if z.read(n)!=out.read(n)}==set(updates)
+              assert out.testzip()==None
+              print('VALIDADO',len(z.namelist()),'entradas mantidas, alterações limitadas aos três arquivos')
+          PY
+          cp validado.zip HIPERFOQUITICOS-UNICO.zip
+          unzip -nq HIPERFOQUITICOS-UNICO.zip
+          git add HIPERFOQUITICOS-UNICO.zip
+          git restore --source=HEAD^ --staged -- .github/workflows/verificar-colecao.yml
+          git write-tree > "$RUNNER_TEMP/verified-tree"
+      - name: Testar sem executar o build antes
+        run: |
+          npm ci --include=dev
+          npm test
+          for i in 1 2 3; do node --test test/multiplayer.test.js; done
+          npm run build
+      - name: Conferir as artes e os desligamentos
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          with ZipFile('HIPERFOQUITICOS-COLECAO-9.13.zip') as z:
+              names=[n for n in z.namelist() if n.endswith('.webp')]
+              assert len(names)==1500
+              assert all(Path(n).read_bytes()==z.read(n) for n in names)
+              print('VALIDADO',len(names),'imagens originais idênticas')
+          PY
+          node --input-type=module <<'JS'
+          import {createBoardHub} from './server/src/app.js';
+          import {io} from 'socket.io-client';
+          import {once} from 'node:events';
+          import assert from 'node:assert/strict';
+          const hub=createBoardHub({dbPath:':memory:',graceMs:80});
+          await new Promise(r=>hub.http.listen(0,'127.0.0.1',r));
+          const client=io('http://127.0.0.1:'+hub.http.address().port,{reconnection:false});
+          await once(client,'connect');
+          const reply=await client.timeout(3000).emitWithAck('room:create',{name:'Teste'});
+          assert.equal(hub.rooms.size,1);
+          const player=[...hub.rooms.values()][0].players[0];
+          assert.ok(player.socket);
+          await hub.close();
+          await new Promise(r=>setTimeout(r,200));
+          assert.ok(!player.timer);
+          console.log('VALIDADO encerramento com jogador conectado sem criar novo prazo');
+          JS
+      - name: Criar versão verificada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tree=$(cat "$RUNNER_TEMP/verified-tree")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sha=$(git commit-tree "$tree" -p HEAD^ -m 'Preparar coleção sem sobrescrever imagens e evitar novos prazos durante encerramento')
+          gh auth setup-git
+          git push origin "$sha:refs/heads/colecao-validada-02"
