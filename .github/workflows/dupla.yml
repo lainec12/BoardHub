@@ -1,0 +1,22 @@
+name: Conferir convidados e loja
+on:
+  push:
+    branches: [dupla-teste-02]
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Conferência de uso no celular
+        run: |
+          npm install --prefix /tmp/check --ignore-scripts playwright-core@1.55.0
+          export CHROME=$(which google-chrome)
+          node retry.cjs
