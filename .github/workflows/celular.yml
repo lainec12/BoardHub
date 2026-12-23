@@ -1,0 +1,19 @@
+name: Conferência móvel
+on:
+  push:
+    branches: [conferir-celular-01]
+permissions:
+  contents: read
+jobs:
+  celular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar treinos gratuitos com toque no Chromium
+        run: |
+          npm install --prefix /tmp/check --ignore-scripts playwright-core@1.55.0
+          export CHROME=$(which google-chrome)
+          node mobile.cjs
